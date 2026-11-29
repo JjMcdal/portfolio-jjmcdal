@@ -114,7 +114,8 @@ export default function Home() {
             </div>
             <div className="journey">
               <div className="journey-intro">
-                <Link href={JOURNEY_PATH} className="journey-url">{JOURNEY_LABEL}</Link>                <h3>My path to becoming a developer.</h3>
+                <Link href={JOURNEY_PATH} className="journey-url">{JOURNEY_LABEL}</Link>                
+                <h3>My path to becoming a developer.</h3>
                 <p>From a Computer Science student finding his footing to building systems for real people and organizations.</p>
                 <Link href={JOURNEY_PATH} className="journey-btn">Explore my journey <ArrowRight /></Link>
               </div>
