@@ -6,8 +6,7 @@ import Chrome from "@/components/Chrome";
 import UccBadge from "@/components/UccBadge";
 import SdoBadge from "@/components/SdoBadge";
 import PandayoBadge from "@/components/PandayoBadge";
-import { BUILT_FOR, CERTS, CONTACTS, EMAIL, FACEBOOK, GITHUB, JOURNEY, JOURNEY_PATH, LINKEDIN, RESUME_URL, type ContactLink } from "@/lib/data";
-
+import { BUILT_FOR, CERTS, CONTACTS, EMAIL, FACEBOOK, GITHUB, JOURNEY, JOURNEY_LABEL, JOURNEY_PATH, LINKEDIN, RESUME_URL, type ContactLink } from "@/lib/data";
 const Label = ({ n, children }: { n: string; children: string }) => (
   <p className="eyebrow">{n} - {children.toUpperCase()}</p>
 );
@@ -115,8 +114,7 @@ export default function Home() {
             </div>
             <div className="journey">
               <div className="journey-intro">
-                <Link href={JOURNEY_PATH} className="journey-url">journey.jjmcdal.com</Link>
-                <h3>My path to becoming a developer.</h3>
+                <Link href={JOURNEY_PATH} className="journey-url">{JOURNEY_LABEL}</Link>                <h3>My path to becoming a developer.</h3>
                 <p>From a Computer Science student finding his footing to building systems for real people and organizations.</p>
                 <Link href={JOURNEY_PATH} className="journey-btn">Explore my journey <ArrowRight /></Link>
               </div>
