@@ -61,6 +61,7 @@ export const STACK: StackItem[] = [
   { name: "Java", slug: "openjdk", cat: "Backend", color: "#ED8B00" },
   { name: "JavaScript", slug: "javascript", cat: "Frontend", color: "#F7DF1E" },
   { name: "Jira", slug: "jira", cat: "Tools", color: "#0052CC" },
+  { name: "Laravel", slug: "laravel", cat: "Backend", color: "#FF2D20" },
   { name: "MySQL", slug: "mysql", cat: "Database & Cloud", color: "#4479A1" },
   { name: "Next.js", slug: "nextdotjs", cat: "Frontend", color: "var(--text)" },
   { name: "Node.js", slug: "nodedotjs", cat: "Backend", color: "#5FA04E" },
