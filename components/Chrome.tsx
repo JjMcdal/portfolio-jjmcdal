@@ -48,7 +48,7 @@ export default function Chrome({ variant = "default" }: { variant?: "default" | 
   const pathname = usePathname();
   const isHome = pathname === "/";
   const isJourney = variant === "journey";
-  const [pill, setPill] = useState(false);
+  // True after the 20px scroll threshold: the nav becomes a pill and the brand appears
   const [scrolled, setScrolled] = useState(false);
   const [active, setActive] = useState("");
   const [open, setOpen] = useState(false);
@@ -102,7 +102,6 @@ export default function Chrome({ variant = "default" }: { variant?: "default" | 
   useEffect(() => {
     const onScroll = () => {
       setScrolled(window.scrollY > 20);
-      setPill(window.scrollY > 20);
       // Scroll-spy: the last section whose top passed 40% of the viewport is "active"
       let cur = "";
       SECTIONS.forEach((id) => {
@@ -181,7 +180,7 @@ export default function Chrome({ variant = "default" }: { variant?: "default" | 
 
   return (
     <>
-      <nav ref={nav} className={"nav" + (pill ? " pill" : "") + (isJourney ? " journey-nav" : "")} aria-label="Main">
+      <nav ref={nav} className={"nav" + (scrolled ? " pill" : "") + (isJourney ? " journey-nav" : "")} aria-label="Main">
         {isJourney ? (
           <Link href="/" className="journey-brand">Jj Mcdal Nabong</Link>
         ) : null}
@@ -201,8 +200,6 @@ export default function Chrome({ variant = "default" }: { variant?: "default" | 
           <div id="journey-menu" className={"journey-menu" + (menu ? " open" : "")}>
             <div className="nav-links journey-nav-links">
               <a href="#story" onClick={closeMenu}>Story</a>
-              <a href="#podcast" onClick={closeMenu}>Podcast</a>
-              <a href="#lessons" onClick={closeMenu}>Lessons</a>
             </div>
             <a className="journey-facebook" href={FACEBOOK} target="_blank" rel="noopener noreferrer" aria-label="Facebook" onClick={closeMenu}>
               <FacebookIcon />
@@ -228,7 +225,7 @@ export default function Chrome({ variant = "default" }: { variant?: "default" | 
           </div>
         )}
         {!isJourney ? <>
-        <button className={"search-btn" + (pill ? " scrolled" : "")} onClick={openPalette} aria-label="Open command palette">
+        <button className={"search-btn" + (scrolled ? " scrolled" : "")} onClick={openPalette} aria-label="Open command palette">
           <span className="search-icon"><SearchIcon /></span>
           <span className="search-label">Search</span>
           <span className="kbd">{mac ? "⌘ K" : "Ctrl K"}</span>

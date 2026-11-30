@@ -93,13 +93,17 @@ export default function GithubContributionsClient({ years, profileUrl }: { years
   const [streak, setStreak] = useState(0);
   const longest = longestStreak(currentYearCells);
 
-  // Start at the newest week, like GitHub does on small screens
+  // The streak depends on today's date, so it is set after mount
   useEffect(() => {
     const timer = window.setTimeout(() => setStreak(currentStreak(years.at(-1)?.cells ?? [], new Date())), 0);
+    return () => window.clearTimeout(timer);
+  }, [years]);
+
+  // Start at the newest week, like GitHub does on small screens
+  useEffect(() => {
     const el = scroller.current;
     if (el) el.scrollLeft = el.scrollWidth;
-    return () => window.clearTimeout(timer);
-  }, [years, year]);
+  }, [year]);
 
   // One handler for the whole grid instead of 365 listeners
   const showTip = (e: React.SyntheticEvent) => {

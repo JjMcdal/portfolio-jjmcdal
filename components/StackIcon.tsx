@@ -1,4 +1,4 @@
-const FOLLOW_THEME = new Set(["nextdotjs", "vercel", "github", "ethereum"]);
+const FOLLOW_THEME = new Set(["nextdotjs", "vercel", "github", "ethereum", "express"]);
 
 // Slug want to render in a specific color (not the default brand color). This is used for icons that are not visible in light mode (e.g. openjdk).
 const FORCE_COLOR: Record<string, string> = {

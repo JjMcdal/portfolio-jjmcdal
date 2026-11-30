@@ -1,10 +1,8 @@
 import { cacheLife } from "next/cache";
 import { GITHUB } from "@/lib/data";
-import GithubContributionsClient, { type ContributionYear } from "./GithubContributionsClient";
+import GithubContributionsClient, { type ContributionCell, type ContributionYear } from "./GithubContributionsClient";
 
 const YEARS = [2024, 2025, 2026] as const;
-
-type ContributionCell = { date: string; count: number; level: number };
 
 function parseContributions(html: string, year: number): ContributionYear {
   // Tooltip text holds the real count, e.g. "3 contributions on ..." or "No contributions on ..."
