@@ -198,9 +198,6 @@ export default function Chrome({ variant = "default" }: { variant?: "default" | 
         {isJourney ? (
           // Desktop: wrapper is invisible (display: contents). Mobile: it becomes the hamburger dropdown.
           <div id="journey-menu" className={"journey-menu" + (menu ? " open" : "")}>
-            <div className="nav-links journey-nav-links">
-              <a href="#story" onClick={closeMenu}>Story</a>
-            </div>
             <a className="journey-facebook" href={FACEBOOK} target="_blank" rel="noopener noreferrer" aria-label="Facebook" onClick={closeMenu}>
               <FacebookIcon />
               <span className="journey-facebook-label">Facebook</span>
