@@ -601,42 +601,11 @@ footer{padding:3.5rem 0}
 
 
 
-/* Project detail */
-
-#detail{padding:8rem 0 5rem;min-height:100vh}
-
 .back{display:inline-block;font-weight:700;margin-bottom:2rem;color:var(--muted)}
 
 .back:hover{color:var(--text)}
 
-#detail h1{font-size:clamp(2rem,5vw,2.8rem);font-weight:700;letter-spacing:0;line-height:1.1;margin:.4rem 0 .6rem}
-
 .lead{font-size:1.15rem;color:var(--muted);max-width:700px;margin-bottom:2rem}
-
-/* after: same look as the card thumbnail, but sized for the detail page */
-.detail-hero{display:flex;align-items:center;justify-content:center;height:240px;padding:1rem;border:1px solid var(--border);border-radius:16px;background-color:var(--chip);background-image:radial-gradient(var(--dot) 1px,transparent 1px);background-size:16px 16px;font-family:var(--hand);font-size:2.4rem;font-weight:700;line-height:1.15;text-align:center}
-
-.detail-grid{display:grid;grid-template-columns:2fr 1fr;gap:3rem;margin-top:2.5rem}
-
-.detail-grid h2{font-size:1.15rem;margin-bottom:.8rem}
-
-.detail-grid ul{list-style:disc;padding-left:1.2rem;margin-bottom:2rem}
-
-.detail-grid li{margin-bottom:.5rem}
-
-/* Side column: info box on top, link buttons below (links live outside the dl for valid HTML) */
-
-.side{display:grid;gap:1rem;align-self:start}
-
-.side .btn{justify-content:center}
-
-.side-box{border:1px solid var(--border);border-radius:14px;padding:1.4rem;display:flex;flex-direction:column;gap:1rem}
-
-.side-box dt{font-family:var(--mono);font-size:.8rem;color:var(--muted);text-transform:uppercase}
-
-.side-box dd{font-weight:400;margin-bottom:.6rem}
-
-.note{font-size:.95rem;color:var(--muted);border-left:2px solid var(--border);padding-left:.8rem}
 
 
 
@@ -833,7 +802,7 @@ footer{padding:3.5rem 0}
 
   .switch{flex:none;order:2}
 
-  .about,.exp-grid,.detail-grid{grid-template-columns:1fr;gap:2.5rem}
+  .about,.exp-grid{grid-template-columns:1fr;gap:2.5rem}
   .proj-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 
   .journey-hero{padding-top:6.5rem}
