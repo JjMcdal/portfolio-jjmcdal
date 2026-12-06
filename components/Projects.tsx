@@ -168,6 +168,9 @@ export default function Projects() {
                   ))}
                 </div>
 
+                {/* Shows caveats like "backend offline" so visitors aren't surprised */}
+                {project.note && <p className="card-note">{project.note}</p>}
+
                 <div className="card-action">
                   {action ? (
                     <a
