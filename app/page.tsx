@@ -56,9 +56,11 @@ export default function Home() {
       <main>
         <section className="hero" id="home">
           <div className="wrap">
+            {/* Availability badge: gray only, matches the design rules */}
+            <p className="hero-badge"><span aria-hidden="true" />Open to work · Metro Manila</p>
             {/* h1 so the page has a main heading for SEO and screen readers */}
             <h1 className="hero-title"><span className="iam">I am</span><span className="name">Mcdal</span></h1>
-            <p>Software Developer growing into Software Engineering&mdash;building scalable web and mobile applications from database and API to polished UI.</p>
+            <p>Full-Stack Engineer building scalable web applications, from database and API to polished UI.</p>
             <div className="hero-actions">
               <Link href="/#projects" className="btn solid"><FolderIcon />View Projects</Link>
               {/* Versioned filename (see RESUME_URL in lib/data.ts) so phones never serve a cached old resume */}
@@ -114,7 +116,7 @@ export default function Home() {
             </div>
             <div className="journey">
               <div className="journey-intro">
-                <Link href={JOURNEY_PATH} className="journey-url">{JOURNEY_LABEL}</Link>                
+                <Link href={JOURNEY_PATH} className="journey-url">{JOURNEY_LABEL}</Link>
                 <h3>My path to becoming a developer.</h3>
                 <p>From a Computer Science student finding his footing to building systems for real people and organizations.</p>
                 <Link href={JOURNEY_PATH} className="journey-btn">Explore my journey <ArrowRight /></Link>
