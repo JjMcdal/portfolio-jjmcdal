@@ -2,10 +2,22 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import ScrollToTop from "@/components/ScrollToTop";
+import { SITE } from "@/lib/data";
 
 export const metadata: Metadata = {
-  title: "Jj Mcdal Nabong | Full-Stack Developer",
+  metadataBase: new URL(SITE),
+  title: {
+    default: "Jj Mcdal Nabong | Full-Stack Developer",
+    template: "%s | Jj Mcdal Nabong",
+  },
   description: "Portfolio of Jj Mcdal Nabong, a Computer Science graduate and full-stack developer.",
+  openGraph: {
+    type: "website",
+    url: "/",
+    siteName: "Jj Mcdal Nabong",
+    locale: "en_PH",
+  },
+  twitter: { card: "summary_large_image" },
 };
 
 // Runs before paint so the saved theme is applied without a flash.
