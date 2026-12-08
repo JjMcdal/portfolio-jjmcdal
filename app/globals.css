@@ -926,4 +926,4 @@ footer{padding:3.5rem 0}
 
 }
 
-@media(prefers-reduced-motion:reduce){.built-row,.journey-boom,.journey-boom span{animation:none}html{scroll-behavior:auto}*{transition:none!important}.journey-btn:hover,.journey-btn:active,.journey-btn:hover .icon,.journey-btn:focus-visible .icon,.journey-primary:hover,.journey-primary:active{transform:none}}
+@media(prefers-reduced-motion:reduce){.built-row,.journey-boom,.journey-boom span{animation:none}.journey-boom{display:none}html{scroll-behavior:auto}*{transition:none!important}.journey-btn:hover,.journey-btn:active,.journey-btn:hover .icon,.journey-btn:focus-visible .icon,.journey-primary:hover,.journey-primary:active{transform:none}}

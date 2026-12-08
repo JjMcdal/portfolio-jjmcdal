@@ -36,16 +36,18 @@ export default function JourneyPage() {
     return () => observer.disconnect();
   }, [journeyReady]);
 
-  const startJourney = () => {
+    const startJourney = () => {
     if (started) return;
     setStarted(true);
-    // Jump to the story while the black overlay covers the screen. The hero stays above it.
+    // No intro animation under reduced motion, so jump right away
+    const delay = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 850;
     window.setTimeout(() => {
-      setActiveIndex(0);
-      setJourneyReady(true);
-      const top = (story.current?.getBoundingClientRect().top ?? 0) + window.scrollY;
-      window.scrollTo({ top, behavior: "instant" });
-    }, 850);
+    setActiveIndex(0);
+    setJourneyReady(true);
+    // Wait one frame so the body is unlocked before scrolling
+    const top = (story.current?.getBoundingClientRect().top ?? 0) + window.scrollY;
+    requestAnimationFrame(() => window.scrollTo({ top, behavior: "instant" }));
+    }, delay);
   };
 
   const jumpTo = (index: number) => {
