@@ -36,17 +36,21 @@ export default function JourneyPage() {
     return () => observer.disconnect();
   }, [journeyReady]);
 
-    const startJourney = () => {
+  const startJourney = () => {
     if (started) return;
     setStarted(true);
     // No intro animation under reduced motion, so jump right away
     const delay = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 850;
     window.setTimeout(() => {
-    setActiveIndex(0);
-    setJourneyReady(true);
-    // Wait one frame so the body is unlocked before scrolling
-    const top = (story.current?.getBoundingClientRect().top ?? 0) + window.scrollY;
-    requestAnimationFrame(() => window.scrollTo({ top, behavior: "instant" }));
+      setActiveIndex(0);
+      setJourneyReady(true);
+      // Wait one frame so the body is unlocked (and the story is no longer inert) before scrolling
+      const top = (story.current?.getBoundingClientRect().top ?? 0) + window.scrollY;
+      requestAnimationFrame(() => {
+        window.scrollTo({ top, behavior: "instant" });
+        // Move focus to the story so keyboard and screen reader users follow the jump
+        story.current?.focus({ preventScroll: true });
+      });
     }, delay);
   };
 
@@ -81,9 +85,17 @@ export default function JourneyPage() {
           </div>
         </section>
 
-        <section id="story" ref={story} className="journey-detail wrap" aria-label="Developer journey story">
+        {/* inert keeps the story out of the tab order and the accessibility tree until Get Started finishes */}
+        <section
+          id="story"
+          ref={story}
+          className="journey-detail wrap"
+          aria-label="Developer journey story"
+          inert={!journeyReady}
+          tabIndex={-1}
+        >
           <aside className="journey-detail-side">
-            <p className="journey-detail-year">{activeStep.year}</p>
+            <p className="journey-detail-year" aria-live="polite" aria-atomic="true">{activeStep.year}</p>
             <p className="journey-detail-kicker">Where it started</p>
             <nav className="journey-years" aria-label="Journey years">
               {JOURNEY.map((step, index) => (
