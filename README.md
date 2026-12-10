@@ -1,6 +1,6 @@
 # Jj Mcdal Nabong | Portfolio
 
-Personal portfolio of Jj Mcdal Nabong, a Computer Science graduate (University of Caloocan City, 2026) and full-stack developer.
+Personal portfolio of Jj Mcdal Nabong, a Computer Science graduate (University of Caloocan City, 2026) and software developer.
 
 **Live site:** https://portfolio-jjmcdal.vercel.app
 
