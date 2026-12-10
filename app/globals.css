@@ -58,8 +58,6 @@ section{padding:0}
 
 .nav-links a::after{content:attr(data-label);font-weight:700;height:0;visibility:hidden;overflow:hidden}
 
-.nav-links a:hover{opacity:.6}
-
 .nav-links a.active{font-weight:700}
 
 .search-btn{display:flex;align-items:center;gap:.7rem;background:none;border:none;color:var(--text);font-size:.9rem}
@@ -541,6 +539,16 @@ section{padding:0}
 
   .tool:hover{transform:translateY(-2px);border-color:var(--brand,var(--muted));box-shadow:0 6px 20px color-mix(in srgb,var(--brand,var(--muted)) 25%,transparent)}
 
+  .nav-links a:hover{opacity:.6}
+
+  .contact-row:hover{color:var(--muted)}
+
+  .contact-row:hover .arrow{transform:translate(3px,-3px)}
+
+  .footer-link:hover{opacity:.6;transform:translateY(-1px)}
+
+  .back:hover{color:var(--text)}
+
 }
 
 
@@ -559,10 +567,6 @@ section{padding:0}
 
 .contact-row .arrow{width:24px;height:24px;flex:none;transition:transform .2s}
 
-.contact-row:hover{color:var(--muted)}
-
-.contact-row:hover .arrow{transform:translate(3px,-3px)}
-
 footer{padding:3.5rem 0}
 
 .foot{display:flex;align-items:center;justify-content:space-between;gap:2rem;min-height:4rem}
@@ -575,13 +579,11 @@ footer{padding:3.5rem 0}
 
 .footer-link .bi,.footer-link .icon{width:20px;height:20px}
 
-.footer-link:hover{opacity:.6;transform:translateY(-1px)}
 
 
+/* Back to top (bottom respects the iPhone home bar) */
 
-/* Back to top */
-
-.to-top{position:fixed;right:1.5rem;bottom:1.5rem;z-index:90;display:flex;align-items:center;justify-content:center;width:3rem;height:3rem;border:none;border-radius:50%;background:var(--solid);color:var(--on-solid);box-shadow:var(--shadow);opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .25s,transform .25s,visibility .25s}
+.to-top{position:fixed;right:1.5rem;bottom:max(1.5rem,env(safe-area-inset-bottom));z-index:90;display:flex;align-items:center;justify-content:center;width:3rem;height:3rem;border:none;border-radius:50%;background:var(--solid);color:var(--on-solid);box-shadow:var(--shadow);opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .25s,transform .25s,visibility .25s}
 
 .to-top.show{opacity:1;visibility:visible;transform:none}
 
@@ -595,15 +597,13 @@ footer{padding:3.5rem 0}
 
 @media(max-width:860px){
 
-  .to-top{right:1rem;bottom:1rem}
+  .to-top{right:1rem;bottom:max(1rem,env(safe-area-inset-bottom))}
 
 }
 
 
 
 .back{display:inline-block;font-weight:700;margin-bottom:2rem;color:var(--muted)}
-
-.back:hover{color:var(--text)}
 
 .lead{font-size:1.15rem;color:var(--muted);max-width:700px;margin-bottom:2rem}
 
@@ -889,6 +889,24 @@ footer{padding:3.5rem 0}
   .github-legend span:first-child{margin-right:.2rem}
 
   .github-legend span:last-child{margin-left:.2rem}
+
+
+
+  /* Mobile polish: bigger tap targets (about 44px) */
+
+  .footer-links{gap:.25rem}
+
+  .footer-link{min-width:44px;min-height:44px}
+
+  .filter{padding:.5rem .9rem;font-size:.8rem}
+
+  .github-years button{padding:.5rem .85rem}
+
+  /* Command palette: 16px input stops iOS zoom on focus; higher position keeps it above the keyboard */
+
+  .palette-bg{padding-top:12vh}
+
+  .palette-search input{font-size:16px}
 
 
 
