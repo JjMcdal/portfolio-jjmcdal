@@ -110,8 +110,11 @@ export default function GithubContributionsClient({ years, profileUrl }: { years
     const el = (e.target as HTMLElement).closest<HTMLElement>("[data-tip]");
     if (!el) return setTip(null);
     const rect = el.getBoundingClientRect();
-    setTip({ text: el.dataset.tip ?? "", x: rect.left + rect.width / 2, y: rect.top });
-  };
+    // Keep the tooltip (about 240px wide) fully inside the viewport
+    const half = 120;
+    const x = Math.min(Math.max(rect.left + rect.width / 2, half), window.innerWidth - half);
+    setTip({ text: el.dataset.tip ?? "", x, y: rect.top });
+  };    
 
   return (
     <section className="github-section" aria-labelledby="github-title">
