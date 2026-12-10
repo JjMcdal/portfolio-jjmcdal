@@ -7,7 +7,7 @@ import { SITE } from "@/lib/data";
 export const metadata: Metadata = {
   metadataBase: new URL(SITE),
   title: {
-    default: "Jj Mcdal Nabong | Software Developer",
+    default: "Mcdal (Software Developer)",
     template: "%s | Jj Mcdal Nabong",
   },
   description: "Portfolio of Jj Mcdal Nabong, a Computer Science graduate and software developer building web and mobile applications.",
