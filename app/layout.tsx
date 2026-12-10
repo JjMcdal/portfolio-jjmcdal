@@ -7,10 +7,10 @@ import { SITE } from "@/lib/data";
 export const metadata: Metadata = {
   metadataBase: new URL(SITE),
   title: {
-    default: "Jj Mcdal Nabong | Full-Stack Developer",
+    default: "Jj Mcdal Nabong | Software Developer",
     template: "%s | Jj Mcdal Nabong",
   },
-  description: "Portfolio of Jj Mcdal Nabong, a Computer Science graduate and full-stack developer.",
+  description: "Portfolio of Jj Mcdal Nabong, a Computer Science graduate and software developer building web and mobile applications.",
   openGraph: {
     type: "website",
     url: "/",
