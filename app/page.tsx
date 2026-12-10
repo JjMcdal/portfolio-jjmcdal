@@ -60,7 +60,7 @@ export default function Home() {
             <p className="hero-badge"><span aria-hidden="true" />Open for Collaboration</p>
             {/* h1 so the page has a main heading for SEO and screen readers */}
             <h1 className="hero-title"><span className="iam">I am</span><span className="name">Mcdal</span></h1>
-            <p>Full-Stack Engineer building scalable web applications, from database and API to polished UI.</p>
+            <p>Software Developer building scalable web and mobile applications, from database and API to polished UI.</p>
             <div className="hero-actions">
               <Link href="/#projects" className="btn solid"><FolderIcon />View Projects</Link>
               {/* Versioned filename (see RESUME_URL in lib/data.ts) so phones never serve a cached old resume */}
