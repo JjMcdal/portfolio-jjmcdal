@@ -73,7 +73,7 @@ export default function JourneyPage() {
             <div className="journey-hero-copy">
               <Link href="/#about" className="back">&larr; Back to about</Link>
               <p className="eyebrow">JOURNEY</p>
-              <h1>MY PATH TO BECOMING A DEVELOPER</h1>
+              <h1>MY JOURNEY AS A DEVELOPER</h1>
               <p className="lead">A story about learning in public, finding my footing, and building systems that help real people do meaningful work.</p>
               <button type="button" onClick={startJourney} className="journey-primary">Get Started <span aria-hidden="true">&rarr;</span></button>
             </div>

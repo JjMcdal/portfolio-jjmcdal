@@ -104,9 +104,9 @@ export default function Home() {
               </div>
               <div>
                 <h2>Hi, I&apos;m Jj Mcdal Nabong</h2>
-                <p>I am an aspiring software engineer and a 2026 Computer Science graduate from the University of Caloocan City. My technical journey is anchored by our award-winning thesis&mdash;the Web3-enabled Regulatory Compliance Verification (RCV) System&mdash;which was successfully developed and handed over to the Bureau of Animal Industry.</p>
+                <p>I am a 2026 Computer Science graduate from the University of Caloocan City and currently work as a Software Developer at SERVXBIT. My technical journey is anchored by our award-winning thesis&mdash;the Web3-enabled Regulatory Compliance Verification (RCV) System&mdash;which was successfully developed and handed over to the Bureau of Animal Industry.</p>
                 <p>Professionally, I gained hands-on experience during my internship at the Schools Division Office (SDO) of Caloocan City, where I engineered a centralized inventory system tracking over 1,000 digital assets across 80+ public schools while optimizing database performance by 40%.</p>
-                <p>Currently, I am actively upskilling and building an inventory and POS system for Pandayo Coffee featuring admin, POS, and staff modules, as I look for full-time opportunities as a software engineer.</p>
+                <p>Outside of work, I am building an inventory and POS system for Pandayo Coffee featuring admin, POS, and staff modules.</p>
               </div>
             </div>
 
@@ -117,7 +117,7 @@ export default function Home() {
             <div className="journey">
               <div className="journey-intro">
                 <Link href={JOURNEY_PATH} className="journey-url">{JOURNEY_LABEL}</Link>
-                <h3>My path to becoming a developer.</h3>
+                <h3>My path as a developer.</h3>
                 <p>From a Computer Science student finding his footing to building systems for real people and organizations.</p>
                 <Link href={JOURNEY_PATH} className="journey-btn">Explore my journey <ArrowRight /></Link>
               </div>
@@ -140,6 +140,13 @@ export default function Home() {
             <div className="exp-grid">
               <div>
                 <p className="col-label">Work</p>
+                <article className="entry">
+                  <div className="entry-icon" aria-hidden="true">S</div>
+                  <div>
+                    <h3>Software Developer</h3>
+                    <p className="org">SERVXBIT</p>
+                  </div>
+                </article>
                 <article className="entry">
                   <UccBadge />
                   <div>

@@ -172,7 +172,7 @@ export const JOURNEY: JourneyStep[] = [
   { year: "2023", title: "Learning the basics and pushing through tough lessons.", text: "Learning the basics and pushing through tough lessons." },
   { year: "2024", title: "Writing real code instead of just reading about it.", text: "Writing real code instead of just reading about it." },
   { year: "2025", title: "Real-world OJT, Scrum teamwork, and Thesis milestones.", text: "Real-world OJT, Scrum teamwork, and Thesis milestones." },
-  { year: "2026", title: "CS graduate building projects and chasing my first dev role.", text: "CS graduate building projects and chasing my first dev role." },
+  { year: "2026", title: "CS Graduate, upskilling, job hunting, and landing my first Software Developer.", text: "CS graduate upskilling, job hunting, and landing my first Software Developer." },
 ];
 
 // The About card links here; the label is the text shown above the card title
