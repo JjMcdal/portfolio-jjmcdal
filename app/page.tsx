@@ -6,6 +6,7 @@ import Chrome from "@/components/Chrome";
 import UccBadge from "@/components/UccBadge";
 import SdoBadge from "@/components/SdoBadge";
 import PandayoBadge from "@/components/PandayoBadge";
+import ServxbitBadge from "@/components/ServxbitBadge";
 import { BUILT_FOR, CERTS, CONTACTS, EMAIL, FACEBOOK, GITHUB, JOURNEY, JOURNEY_LABEL, JOURNEY_PATH, LINKEDIN, RESUME_URL, type ContactLink } from "@/lib/data";
 const Label = ({ n, children }: { n: string; children: string }) => (
   <p className="eyebrow">{n} - {children.toUpperCase()}</p>
@@ -141,7 +142,7 @@ export default function Home() {
               <div>
                 <p className="col-label">Work</p>
                 <article className="entry">
-                  <div className="entry-icon" aria-hidden="true">S</div>
+                  <ServxbitBadge />
                   <div>
                     <h3>Software Developer</h3>
                     <p className="org">SERVXBIT</p>
@@ -186,9 +187,6 @@ export default function Home() {
                     </ul>
                   </div>
                 </article>
-              </div>
-              <div>
-                <p className="col-label">Education</p>
                 <article className="entry">
                   <UccBadge />
                   <div><p className="entry-meta">Class of 2026</p><h3>University of Caloocan City</h3><p className="org">BS Computer Science</p></div>
