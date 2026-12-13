@@ -25,9 +25,11 @@ export const CONTACTS: ContactLink[] = ([
   { name: "LinkedIn", label: "linkedin.com/in/jjmcdalnabong", href: LINKEDIN, icon: "linkedin" },
 ] satisfies ContactLink[]).sort((a, b) => a.name.localeCompare(b.name));
 
-export type BuiltFor = { name: string; logo: string };
+// plain = no white backdrop behind the logo (use when the logo file has its own background)
+export type BuiltFor = { name: string; logo: string; plain?: boolean };
 
 export const BUILT_FOR: BuiltFor[] = [
+  { name: "SERVXBIT", logo: "/images/servxbit-logo.jpg", plain: true },
   { name: "Bureau of Animal Industry", logo: "/images/bai-logo.jpg" },
   { name: "Schools Division Office of Caloocan City", logo: "/images/sdo-logo.jpg" },
   { name: "University of Caloocan City", logo: "/images/ucc-logo.png" },

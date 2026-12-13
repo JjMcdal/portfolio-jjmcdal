@@ -130,6 +130,9 @@ section{padding:0}
 
 .marquee-item img{display:block;height:56px;width:auto;max-width:none;object-fit:contain;background:#fff;border-radius:8px;padding:4px}
 
+/* Logos that already have their own background (e.g. SERVXBIT) get no white frame */
+.marquee-item img.plain{background:none;padding:0}
+
 /* Section heads */
 
 .sec-head{text-align:center;margin-bottom:3.5rem}

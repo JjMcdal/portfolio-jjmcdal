@@ -71,15 +71,15 @@ export default function Home() {
         </section>
 
         {/* The second visual set keeps the motion continuous; it is hidden from assistive technology. */}
-        <section className="marquee-sec" aria-label="Built for">
-          <p className="marquee-label">Built for</p>
+        <section className="marquee-sec" aria-label="Worked with">
+          <p className="marquee-label">Worked with</p>
           <div className="marquee">
             <div className="built-row">
               <ul className="built-set">
                 {BUILT_FOR.map((item) => (
                   <li className="marquee-item" key={item.name}>
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={item.logo} alt={item.name} height={56} />
+                    <img src={item.logo} alt={item.name} height={56} className={item.plain ? "plain" : undefined} />
                   </li>
                 ))}
               </ul>
@@ -87,7 +87,7 @@ export default function Home() {
                 {BUILT_FOR.map((item) => (
                   <li className="marquee-item" key={`loop-${item.name}`}>
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={item.logo} alt="" height={56} />
+                    <img src={item.logo} alt="" height={56} className={item.plain ? "plain" : undefined} />
                   </li>
                 ))}
               </ul>
