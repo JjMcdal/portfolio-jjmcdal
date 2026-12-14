@@ -144,6 +144,7 @@ export default function Home() {
                 <article className="entry">
                   <ServxbitBadge />
                   <div>
+                    <p className="entry-meta">Dec 14, 2026 – Present · Ortigas Center, Pasig</p>
                     <h3>Software Developer</h3>
                     <p className="org">SERVXBIT</p>
                   </div>
