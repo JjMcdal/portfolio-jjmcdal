@@ -188,6 +188,9 @@ export default function Home() {
                     </ul>
                   </div>
                 </article>
+              </div>
+              <div>
+                <p className="col-label">Education</p>
                 <article className="entry">
                   <UccBadge />
                   <div><p className="entry-meta">Class of 2026</p><h3>University of Caloocan City</h3><p className="org">BS Computer Science</p></div>
