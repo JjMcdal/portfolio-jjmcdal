@@ -739,7 +739,7 @@ footer{padding:3.5rem 0}
 
 .palette-bg{position:fixed;inset:0;background:rgba(0,0,0,.1);backdrop-filter:blur(7px);z-index:200;display:flex;align-items:flex-start;justify-content:center;padding-top:27vh}
 
-.palette{width:min(410px,92vw);background:var(--card);border:1px solid #d4d4d4;border-radius:15px;box-shadow:0 14px 40px rgba(0,0,0,.12);overflow:hidden;padding:.5rem}
+.palette{width:min(410px,92vw);background:var(--card);border:1px solid var(--border);border-radius:15px;box-shadow:0 14px 40px rgba(0,0,0,.12);overflow:hidden;padding:.5rem}
 
 .palette-search{display:flex;align-items:center;gap:.55rem;background:var(--chip);border-radius:11px;padding:0 .7rem;color:#a1a1aa}
 
