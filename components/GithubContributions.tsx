@@ -55,5 +55,6 @@ export default async function GithubContributions() {
     // Fallback only. It is not cached, because the throw happens inside fetchYear
     years = YEARS.map((year) => ({ year, cells: [] }));
   }
+  if (years.every((entry) => entry.cells.length === 0)) return null;
   return <GithubContributionsClient years={years} profileUrl={GITHUB} />;
 }
