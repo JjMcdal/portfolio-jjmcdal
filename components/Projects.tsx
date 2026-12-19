@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { PROJECTS } from "@/lib/data";
 
 // Preferred order of the filter pills. Add new tags here; a pill only shows
@@ -196,6 +197,13 @@ export default function Projects() {
                       {project.soon ? "Coming soon" : "Internal system"}
                     </span>
                   )}
+                  <Link
+                    className="btn"
+                    href={`/projects/${project.id}`}
+                    aria-label={`Details: ${project.title}`}
+                  >
+                    Details
+                  </Link>
                 </div>
               </div>
             </article>
