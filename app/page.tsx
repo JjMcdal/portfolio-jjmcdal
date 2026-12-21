@@ -147,6 +147,9 @@ export default function Home() {
                     <p className="entry-meta">Dec 14, 2026 – Present · Ortigas Center, Pasig</p>
                     <h3>Software Developer</h3>
                     <p className="org">SERVXBIT</p>
+                    <ul>
+                      <li>Develop custom business systems for CRM, ERP, HRIS, inventory, and operations, with AI automation for real-world workflows.</li>
+                    </ul>
                   </div>
                 </article>
                 <article className="entry">
