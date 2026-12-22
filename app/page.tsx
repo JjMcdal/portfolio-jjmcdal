@@ -149,6 +149,9 @@ export default function Home() {
                     <p className="org">SERVXBIT</p>
                     <ul>
                       <li>Develop custom business systems for CRM, ERP, HRIS, inventory, and operations, with AI automation for real-world workflows.</li>
+                      <li>Build websites and web portals.</li>
+                      <li>Analyze client requirements and business workflows.</li>
+                      <li>Work on AI and API integrations, cloud setup, and deployment.</li>
                     </ul>
                   </div>
                 </article>
