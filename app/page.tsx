@@ -1,3 +1,6 @@
+import Image from "next/image";
+import GithubIcon from "@/components/GithubIcon";
+import WorkedWith from "@/components/WorkedWith";
 import Stack from "@/components/Stack";
 import Projects from "@/components/Projects";
 import GithubContributions from "@/components/GithubContributions";
@@ -7,15 +10,17 @@ import UccBadge from "@/components/UccBadge";
 import SdoBadge from "@/components/SdoBadge";
 import PandayoBadge from "@/components/PandayoBadge";
 import ServxbitBadge from "@/components/ServxbitBadge";
-import { BUILT_FOR, CERTS, CONTACTS, EMAIL, FACEBOOK, GITHUB, JOURNEY, JOURNEY_LABEL, JOURNEY_PATH, LINKEDIN, RESUME_URL, type ContactLink } from "@/lib/data";
+import { CERTS, CONTACTS, EMAIL, FACEBOOK, GITHUB, JOURNEY, JOURNEY_LABEL, JOURNEY_PATH, LINKEDIN, RESUME_URL, type ContactLink } from "@/lib/data";
 const Label = ({ n, children }: { n: string; children: string }) => (
-  <p className="eyebrow">{n} - {children.toUpperCase()}</p>
+  <p className="eyebrow"><span>{n}</span> {children}</p>
 );
 const FileIcon = () => (
   <svg className="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" /><path d="M14 3v5h5M9 13h6M9 17h6" /></svg>
 );
-const FolderIcon = () => (
-  <svg className="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /></svg>
+const MailIcon = () => (
+  <svg className="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round">
+    <rect x="2" y="4.5" width="20" height="15" rx="2" /><path d="m3 6 9 7 9-7" />
+  </svg>
 );
 const LinkedInIcon = () => (
   <svg className="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" /><rect x="2" y="9" width="4" height="12" /><circle cx="4" cy="4" r="2" /></svg>
@@ -29,15 +34,11 @@ const Arrow = () => (
 const ArrowRight = () => (
   <svg className="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
 );
-const Brand = ({ slug }: { slug: string }) => (
-  // eslint-disable-next-line @next/next/no-img-element
-  <img className="bi" src={`https://cdn.simpleicons.org/${slug}/0a0a0a`} alt="" width={22} height={22} />
-);
 const ContactIcon = ({ icon }: { icon: ContactLink["icon"] }) => {
   switch (icon) {
-    case "facebook": return <Brand slug="facebook" />;
-    case "github": return <Brand slug="github" />;
-    case "gmail": return <Brand slug="gmail" />;
+    case "facebook": return <svg className="icon" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M14 8h3V4h-3c-3.31 0-5 1.69-5 5v3H6v4h3v8h4v-8h3l1-4h-4V9c0-.67.33-1 1-1Z" /></svg>;
+    case "github": return <GithubIcon />;
+    case "gmail": return <MailIcon />;
     case "linkedin": return <LinkedInIcon />;
     case "site": return <GlobeIcon />;
   }
@@ -55,49 +56,51 @@ export default function Home() {
     <>
       <Chrome />
       <main>
-        <section className="hero" id="home">
-          <div className="wrap">
-            {/* Availability badge: gray only, matches the design rules */}
-            <p className="hero-badge"><span aria-hidden="true" />Open for Collaboration</p>
-            {/* h1 so the page has a main heading for SEO and screen readers */}
-            <h1 className="hero-title"><span className="iam">I am</span><span className="name">Mcdal</span></h1>
-            <p>Software Developer building scalable web and mobile applications, from database and API to polished UI.</p>
+        <section className="hero wrap" id="home" aria-labelledby="intro-title">
+          <div className="portrait">
+            <Image src="/pogi.jpg" alt="Jj Mcdal Nabong" width={1536} height={2048}
+              sizes="(max-width: 680px) 192px, (max-width: 1152px) 26vw, 289px" preload />
+            <svg className="portrait-rays" viewBox="0 0 68 66" fill="none" stroke="currentColor" strokeWidth="5" strokeLinecap="round" aria-hidden="true">
+              <path d="M9 32Q10 20 15 6M26 40Q36 27 50 19M35 56Q48 51 63 52" />
+            </svg>
+          </div>
+          <div className="hero-copy">
+            <div className="intro-meta">
+              <a href="#contact" className="availability">Open to collaboration</a>
+              <span className="location">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+                  <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z" /><circle cx="12" cy="10" r="2.6" />
+                </svg>
+                Philippines
+              </span>
+            </div>
+            <h1 id="intro-title">Jj Mcdal Nabong.</h1>
+            <p className="hero-role">Software Developer at <a href="https://www.servxbit.com/" target="_blank" rel="noopener noreferrer" aria-label="SERVXBIT">SERV<span className="servxbit-x">X</span>BIT</a></p>
+            <p className="intro-text">I build web and mobile apps that help teams track inventory, verify records, and automate everyday tasks.</p>
             <div className="hero-actions">
-              <Link href="/#projects" className="btn solid"><FolderIcon />View Projects</Link>
-              {/* Versioned filename (see RESUME_URL in lib/data.ts) so phones never serve a cached old resume */}
-              <a href={RESUME_URL} target="_blank" rel="noopener noreferrer" className="btn"><FileIcon />Open Resume</a>
+              <a href="#projects" className="btn solid">View projects <ArrowRight /></a>
+              <a href={RESUME_URL} target="_blank" rel="noopener noreferrer" className="btn"><FileIcon />Résumé</a>
+              <div className="hero-links">
+                <a href={GITHUB} aria-label="GitHub profile" target="_blank" rel="noopener noreferrer"><GithubIcon /></a>
+                <a href={LINKEDIN} aria-label="LinkedIn profile" target="_blank" rel="noopener noreferrer"><LinkedInIcon /></a>
+                <a href={`mailto:${EMAIL}`} aria-label="Email Jj"><MailIcon /></a>
+              </div>
             </div>
           </div>
         </section>
 
-        {/* The second visual set keeps the motion continuous; it is hidden from assistive technology. */}
-        <section className="marquee-sec" aria-label="Worked with">
-          <p className="marquee-label">Worked with</p>
-          <div className="marquee">
-            <div className="built-row">
-              <ul className="built-set">
-                {BUILT_FOR.map((item) => (
-                  <li className="marquee-item" key={item.name}>
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={item.logo} alt={item.name} height={56} className={item.plain ? "plain" : undefined} />
-                  </li>
-                ))}
-              </ul>
-              <ul className="built-set" aria-hidden="true">
-                {BUILT_FOR.map((item) => (
-                  <li className="marquee-item" key={`loop-${item.name}`}>
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={item.logo} alt="" height={56} className={item.plain ? "plain" : undefined} />
-                  </li>
-                ))}
-              </ul>
-            </div>
+        <WorkedWith />
+
+        <section id="projects">
+          <div className="wrap">
+            <Label n="01">Projects</Label>
+            <Projects />
           </div>
         </section>
 
         <section id="about">
           <div className="wrap">
-            <Label n="01">About</Label>
+            <Label n="02">About</Label>
             <div className="about">
               <div className="avatar">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -137,7 +140,7 @@ export default function Home() {
 
         <section id="experience">
           <div className="wrap">
-            <div className="sec-head"><Label n="02">Experience</Label><h2 className="sec-title">Where I&apos;ve worked</h2></div>
+            <div className="sec-head"><Label n="03">Experience</Label><h2 className="sec-title">Where I&apos;ve worked</h2></div>
             <div className="exp-grid">
               <div>
                 <p className="col-label">Work</p>
@@ -148,10 +151,11 @@ export default function Home() {
                     <h3>Software Developer</h3>
                     <p className="org">SERVXBIT</p>
                     <ul>
-                      <li>Develop custom business systems for CRM, ERP, HRIS, inventory, and operations, with AI automation for real-world workflows.</li>
-                      <li>Build websites and web portals.</li>
-                      <li>Analyze client requirements and business workflows.</li>
-                      <li>Work on AI and API integrations, cloud setup, and deployment.</li>
+                      <li>Map client workflows and translate business requirements into software features.</li>
+                      <li>Build custom CRM, ERP, HRIS, and inventory systems.</li>
+                      <li>Develop responsive websites and portals that connect to these systems.</li>
+                      <li>Integrate APIs and AI tools to automate repetitive work.</li>
+                      <li>Configure cloud services and deploy client applications.</li>
                     </ul>
                   </div>
                 </article>
@@ -210,16 +214,9 @@ export default function Home() {
 
         <Stack />
 
-        <section id="projects">
-          <div className="wrap">
-            <div className="sec-head"><Label n="04">Projects</Label><h2 className="sec-title">My Projects</h2></div>
-            <Projects />
-          </div>
-        </section>
-
         <section id="contact">
           <div className="wrap">
-            <div className="sec-head"><Label n="05">Contact</Label><h2 className="sec-title">Get in touch</h2><p className="sec-sub">Hiring, or have a project in mind? Reach me here.</p></div>
+            <div className="sec-head"><Label n="05">Contact</Label><h2 className="sec-title">Get in touch</h2><p className="sec-sub">Have a project in mind or a question about my work?</p></div>
             <div className="contact-list">
               {CONTACTS.map((c) => (
                 <a className="contact-row" key={c.name} href={c.href} target="_blank" rel="noopener noreferrer">

@@ -8,9 +8,9 @@ export default function OpengraphImage() {
   return new ImageResponse(
     (
       <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", justifyContent: "center", padding: 80, background: "#000", color: "#fff" }}>
-        <div style={{ fontSize: 30, color: "#a1a1aa" }}>Portfolio</div>
+        <div style={{ fontSize: 30, color: "#a2a2a2" }}>Portfolio</div>
         <div style={{ fontSize: 96, fontWeight: 700, marginTop: 16 }}>Jj Mcdal Nabong</div>
-        <div style={{ fontSize: 40, marginTop: 24, color: "#d4d4d8" }}>Software Developer · Metro Manila</div>
+        <div style={{ fontSize: 40, marginTop: 24, color: "#d4d4d4" }}>Software Developer · Metro Manila</div>
       </div>
     ),
     size

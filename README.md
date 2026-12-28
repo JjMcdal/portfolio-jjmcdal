@@ -10,7 +10,7 @@ Personal portfolio of Jj Mcdal Nabong, a Computer Science graduate (University o
 
 - Floating pill navigation with a Ctrl/Cmd + K command palette
 - Light and dark theme, saved per browser
-- "Worked with" logo marquee, experience, education, and certifications
+- "Worked with" logo row, experience, education, and certifications
 - Filterable tech stack and project cards
 - Project detail pages at `/projects/[id]`, prerendered at build time
 - GitHub contributions graph (2024-2026), fetched on the server and cached

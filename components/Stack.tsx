@@ -11,7 +11,7 @@ export default function Stack() {
     <section id="stack">
       <div className="wrap">
         <div className="sec-head">
-          <p className="eyebrow">03 - TECH STACK</p>
+          <p className="eyebrow"><span>04</span> Tech stack</p>
           <h2 className="sec-title">Tools I build with</h2>
         </div>
         {/* These are toggle buttons, not tabs, so aria-pressed is the correct attribute */}

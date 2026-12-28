@@ -1,16 +1,25 @@
 // app/layout.tsx
 import type { Metadata } from "next";
+import localFont from "next/font/local";
 import "./globals.css";
 import ScrollToTop from "@/components/ScrollToTop";
 import { SITE } from "@/lib/data";
 
+const geist = localFont({
+  src: [
+    { path: "./fonts/geist-latin.woff2", weight: "100 900", style: "normal" },
+    { path: "./fonts/geist-latin-italic.woff2", weight: "100 900", style: "italic" },
+  ],
+  variable: "--font-geist",
+});
+
 export const metadata: Metadata = {
   metadataBase: new URL(SITE),
   title: {
-    default: "Mcdal (Software Developer)",
+    default: "Jj Mcdal Nabong | Software Developer",
     template: "%s | Jj Mcdal Nabong",
   },
-  description: "Portfolio of Jj Mcdal Nabong, a Computer Science graduate and software developer building web and mobile applications.",
+  description: "Jj Mcdal Nabong is a software developer at SERVXBIT in the Philippines. Explore his projects in school inventory, regulatory compliance, and web development.",
   openGraph: {
     type: "website",
     url: "/",
@@ -27,7 +36,7 @@ const themeScript = `try{var t=localStorage.getItem('theme');if(t!=='dark'&&t!==
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     // data-scroll-behavior tells Next.js the page uses smooth scrolling, so route transitions can handle it properly
-    <html lang="en" data-scroll-behavior="smooth" suppressHydrationWarning>
+    <html className={geist.variable} lang="en" data-scroll-behavior="smooth" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>

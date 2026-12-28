@@ -25,11 +25,10 @@ export const CONTACTS: ContactLink[] = ([
   { name: "LinkedIn", label: "linkedin.com/in/jjmcdalnabong", href: LINKEDIN, icon: "linkedin" },
 ] satisfies ContactLink[]).sort((a, b) => a.name.localeCompare(b.name));
 
-// plain = no white backdrop behind the logo (use when the logo file has its own background)
-export type BuiltFor = { name: string; logo: string; plain?: boolean };
+export type BuiltFor = { name: string; logo: string };
 
 export const BUILT_FOR: BuiltFor[] = [
-  { name: "SERVXBIT", logo: "/images/servxbit-logo.jpg", plain: true },
+  { name: "SERVXBIT", logo: "/images/servxbit-logo.jpg" },
   { name: "Bureau of Animal Industry", logo: "/images/bai-logo.jpg" },
   { name: "Schools Division Office of Caloocan City", logo: "/images/sdo-logo.jpg" },
   { name: "University of Caloocan City", logo: "/images/ucc-logo.png" },
@@ -87,8 +86,9 @@ export type Project = {
   role: string; tech: string[]; tags: string[]; highlights: string[];
   links: { label: string; href: string }[]; note?: string;
   visit?: string; // live URL for the card button; otherwise use the first link or the internal-system label
-  soon?: boolean; // unfinished project: show a disabled "Coming soon" button instead of the live link
-  labels?: string[]; // two short category pills shown on the card
+  soon?: boolean; // Hide live links on unfinished projects.
+  labels?: string[]; // short categories shown above the title
+  brand?: { title: string; logo: string };
   image?: string; // path under /public, e.g. "/projects/rcv-pic.png"
   imageFit?: "cover" | "contain"; // use "contain" for logos
 };
@@ -96,7 +96,7 @@ export type Project = {
 export const PROJECTS: Project[] = [
   {
     id: "rcv", title: "RCV System", subtitle: "Regulatory Compliance Verification",
-    short: "Web3-enabled compliance platform for the Bureau of Animal Industry, with Ethereum blockchain integration and PostgreSQL.",
+    short: "My thesis team built a system to verify animal feed compliance records for the Bureau of Animal Industry.",
     period: "Aug 2025 – Feb 2026", role: "Full Stack Developer · Documentation Lead",
     tech: ["React", "Vite", "TypeScript", "Node.js", "Express", "PostgreSQL", "Redis", "ethers.js", "Firebase Auth"],
     tags: ["Web App", "Full-Stack", "React", "Vite", "TypeScript", "Node.js", "Express.js", "PostgreSQL", "Web3 / Ethereum", "GitHub Actions", "Database Design", "ERD", "Dashboard"],
@@ -112,7 +112,7 @@ export const PROJECTS: Project[] = [
     labels: ["Web3", "Compliance"],
     image: "/projects/rcv-pic.png",
     imageFit: "cover",
-    note: "The deployed site is a frontend demo. The backend is currently offline, so login will not work.",
+    note: "Login is unavailable while the backend is offline.",
   },
   {
     id: "sdo-inventory", title: "SDO Caloocan Inventory System", subtitle: "OJT project, Schools Division Office",
@@ -124,12 +124,13 @@ export const PROJECTS: Project[] = [
       "PostgreSQL optimization made data retrieval 40% faster.",
       "Automated reporting and audit logs for accountability.",
     ],
+    brand: { title: "SDO Caloocan", logo: "/images/sdo-logo.jpg" },
     labels: ["Government", "Inventory System"],
     links: [], note: "Internal government system, so there is no public demo.",
   },
   {
     id: "circuit-cube", title: "Circuit Cube", subtitle: "3D breadboarding learning platform",
-    short: "A learning management system for logic circuits, with a 3D breadboard and logic gate simulation.",
+    short: "Students can build circuits on a 3D breadboard and test logic gates in real time, right in their browser.",
     period: "Jul 2024 – Apr 2025", role: "Developer",
     tech: ["React", "Vite", "TypeScript", "Node.js", "PostgreSQL"],
     tags: ["Web App", "Full-Stack", "React", "Vite", "TypeScript", "Node.js", "PostgreSQL", "JavaScript", "3D Simulation"],
@@ -146,7 +147,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "pandayo-coffee", title: "Pandayo Coffee", subtitle: "POS and inventory system",
-    short: "Point-of-sale and inventory system for a coffee shop, with role-based access for admin, cashier, and staff.",
+    short: "A coffee shop system that connects the checkout counter with stock tracking and sales reports. Each staff role has its own access level.",
     period: "Sept 2026 – Present", role: "Full-Stack Developer (Solo Project)",
     tech: ["Next.js", "TypeScript", "Tailwind CSS", "Supabase", "React", "PostgreSQL"],
     tags: ["Web App", "Full-Stack", "React", "Next.js 16", "TypeScript", "PostgreSQL", "Supabase", "Tailwind CSS", "Database Design", "ERD", "Inventory System", "Dashboard"],
@@ -159,6 +160,7 @@ export const PROJECTS: Project[] = [
     links: [{ label: "Live site", href: "https://pandayo-coffee.vercel.app/" }],
     visit: "https://pandayo-coffee.vercel.app/",
     soon: true, // remove this line when the system is finished, and the View button comes back
+    brand: { title: "Pandayo Coffee", logo: "/images/pandayo-logo.jpg" },
     labels: ["POS", "Inventory"],
     // image: "/projects/pandayo-coffee-pic.png", // restore these two lines when the system is finished
     // imageFit: "cover",

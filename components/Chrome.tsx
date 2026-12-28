@@ -4,7 +4,7 @@ import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "
 import { usePathname, useRouter } from "next/navigation";
 import { FACEBOOK } from "@/lib/data";
 
-const SECTIONS = ["about", "experience", "stack", "projects", "contact"];
+const SECTIONS = ["projects", "about", "experience", "stack", "contact"];
 type CommandGroup = "Navigate" | "Actions";
 type CommandIcon = "home" | "about" | "experience" | "stack" | "projects" | "contact" | "theme";
 type Command = { name: string; group: CommandGroup; icon: CommandIcon; run: () => void };
@@ -48,11 +48,10 @@ export default function Chrome({ variant = "default" }: { variant?: "default" | 
   const pathname = usePathname();
   const isHome = pathname === "/";
   const isJourney = variant === "journey";
-  // True after the 20px scroll threshold: the nav becomes a pill and the brand appears
   const [scrolled, setScrolled] = useState(false);
   const [active, setActive] = useState("");
   const [open, setOpen] = useState(false);
-  const [menu, setMenu] = useState(false); // mobile hamburger menu (journey variant only)
+  const [menu, setMenu] = useState(false);
   const [q, setQ] = useState("");
   const [sel, setSel] = useState(0);
   const input = useRef<HTMLInputElement>(null);
@@ -61,22 +60,22 @@ export default function Chrome({ variant = "default" }: { variant?: "default" | 
   const dark = useSyncExternalStore(subscribeTheme, getDark, getServerDark);
   const mac = useSyncExternalStore(subscribeNone, getMac, getServerMac);
 
-  // Keep the home hero clean; reveal the brand only after the 20px threshold.
-  const showLogo = isHome && scrolled;
+  const menuButton = useRef<HTMLButtonElement>(null);
 
   const toggleTheme = useCallback(() => {
     const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
     document.documentElement.dataset.theme = next;
     try { localStorage.setItem("theme", next); } catch {}
   }, []);
-  const openPalette = () => { setQ(""); setSel(0); setOpen(true); };
+  const openPalette = () => { setMenu(false); setQ(""); setSel(0); setOpen(true); };
   const closeMenu = () => setMenu(false);
 
   // On the home page, scroll smoothly to the top instead of navigating
   const goHome = (e: React.MouseEvent) => {
+    closeMenu();
     if (isHome) {
       e.preventDefault();
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      window.scrollTo({ top: 0 });
       history.replaceState(null, "", "/"); // remove the #section from the URL
     }
   };
@@ -85,7 +84,7 @@ export default function Chrome({ variant = "default" }: { variant?: "default" | 
       const target = document.getElementById(section);
       if (!target) return;
       history.pushState(null, "", `/#${section}`);
-      target.scrollIntoView({ behavior: "smooth", block: "start" });
+      target.scrollIntoView({ block: "start" });
     };
 
     if (isHome) scrollToSection();
@@ -95,7 +94,7 @@ export default function Chrome({ variant = "default" }: { variant?: "default" | 
     }
   };
   const goHomeCommand = () => {
-    if (isHome) window.scrollTo({ top: 0, behavior: "smooth" });
+    if (isHome) window.scrollTo({ top: 0 });
     else router.push("/");
   };
 
@@ -113,10 +112,13 @@ export default function Chrome({ variant = "default" }: { variant?: "default" | 
     const onKey = (e: KeyboardEvent) => {
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
         e.preventDefault();
-        setQ(""); setSel(0);
+        setMenu(false); setQ(""); setSel(0);
         setOpen((o) => !o);
       }
-      if (e.key === "Escape") { setOpen(false); setMenu(false); }
+      if (e.key === "Escape") {
+        if (menuButton.current?.getAttribute("aria-expanded") === "true") menuButton.current.focus();
+        setOpen(false); setMenu(false);
+      }
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -180,78 +182,70 @@ export default function Chrome({ variant = "default" }: { variant?: "default" | 
 
   return (
     <>
-      <nav ref={nav} className={"nav" + (scrolled ? " pill" : "") + (isJourney ? " journey-nav" : "")} aria-label="Main">
+      <nav ref={nav} className={"nav" + (scrolled ? " pill" : "") + (isJourney ? " journey-nav" : "")} aria-label="Main"
+        onBlur={e => { if (!e.currentTarget.contains(e.relatedTarget)) closeMenu(); }}>
         {isJourney ? (
           <Link href="/" className="journey-brand">Jj Mcdal Nabong</Link>
-        ) : null}
-        {!isJourney ? (
-          <Link
-            href="/"
-            onClick={goHome}
-            className={"nav-logo" + (showLogo ? "" : " hide")}
-            aria-hidden={!showLogo}
-            tabIndex={showLogo ? 0 : -1}
-          >
-            Mcdal
-          </Link>
-        ) : null}
-        {isJourney ? (
-          // Desktop: wrapper is invisible (display: contents). Mobile: it becomes the hamburger dropdown.
-          <div id="journey-menu" className={"journey-menu" + (menu ? " open" : "")}>
-            <a className="journey-facebook" href={FACEBOOK} target="_blank" rel="noopener noreferrer" aria-label="Facebook" onClick={closeMenu}>
-              <FacebookIcon />
-              <span className="journey-facebook-label">Facebook</span>
-            </a>
-          </div>
         ) : (
-          <div className="nav-links">
-            {SECTIONS.map((s) => {
-              const label = s[0].toUpperCase() + s.slice(1);
-              return (
-                <Link
-                  key={s}
-                  href={"/#" + s}
-                  data-label={label} // read by the CSS ::after that reserves the bold width
-                  className={active === s ? "active" : ""}
-                  aria-current={active === s ? "location" : undefined}
-                >
-                  {label}
-                </Link>
-              );
-            })}
-          </div>
-        )}
-        {!isJourney ? <>
-        <button className={"search-btn" + (scrolled ? " scrolled" : "")} onClick={openPalette} aria-label="Open command palette">
-          <span className="search-icon"><SearchIcon /></span>
-          <span className="search-label">Search</span>
-          <span className="kbd">{mac ? "⌘ K" : "Ctrl K"}</span>
-        </button>
-        </> : null}
-        <button className="switch" onClick={toggleTheme} aria-label={dark ? "Toggle light mode" : "Toggle dark mode"}>
-          <span className="track"><span className="thumb" /></span>
-          <span className="switch-label">{dark ? "Light" : "Dark"}</span>
-        </button>
-        {isJourney ? (
-          <button
-            type="button"
-            className="menu-btn"
-            onClick={() => setMenu((m) => !m)}
-            aria-label={menu ? "Close menu" : "Open menu"}
-            aria-expanded={menu}
-            aria-controls="journey-menu"
-          >
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
-              {menu ? <path d="M6 6l12 12M18 6 6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}
+          <Link href="/" onClick={goHome} className="nav-logo" aria-label="Mcdal home">
+            <svg aria-hidden="true" viewBox="0 0 28 28" stroke="currentColor" strokeWidth="4.2">
+              <path d="M14 0v28M0 14h28M4 4l20 20M4 24 24 4" />
             </svg>
+            mcdal
+          </Link>
+        )}
+        <button
+          ref={menuButton}
+          type="button"
+          className="menu-btn"
+          onClick={() => setMenu(m => !m)}
+          aria-label={menu ? "Close menu" : "Open menu"}
+          aria-expanded={menu}
+          aria-controls="nav-menu"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+            {menu ? <path d="M6 6l12 12M18 6 6 18" /> : <path d="M3 7h18M3 12h18M3 17h18" />}
+          </svg>
+        </button>
+        <div id="nav-menu" className={(isJourney ? "journey-menu" : "nav-links") + (menu ? " open" : "")}>
+          {isJourney ? (
+            <a className="journey-facebook" href={FACEBOOK} target="_blank" rel="noopener noreferrer" aria-label="Facebook" onClick={closeMenu}>
+              <FacebookIcon /><span className="journey-facebook-label">Facebook</span>
+            </a>
+          ) : SECTIONS.map(s => (
+            <Link
+              key={s}
+              href={"/#" + s}
+              onClick={closeMenu}
+              aria-current={active === s ? "location" : undefined}
+            >
+              {s === "stack" ? "Stack" : s[0].toUpperCase() + s.slice(1)}
+            </Link>
+          ))}
+        </div>
+        {!isJourney && (
+          <button className="search-btn" onClick={openPalette} aria-label="Open command palette" title="Search">
+            <SearchIcon /><kbd>{mac ? "⌘ K" : "Ctrl K"}</kbd>
           </button>
-        ) : null}
+        )}
+        <button className="switch" onClick={toggleTheme} aria-label={dark ? "Toggle light mode" : "Toggle dark mode"}>
+          {isJourney ? (
+            <>
+              <span className="track"><span className="thumb" /></span>
+              <span className="switch-label">{dark ? "Light" : "Dark"}</span>
+            </>
+          ) : (
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              {dark ? <><circle cx="12" cy="12" r="4" /><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5" /></> : <path d="M21 13.1A9 9 0 0 1 10.9 3 9 9 0 1 0 21 13.1Z" />}
+            </svg>
+          )}
+        </button>
       </nav>
 
       {open && (
         <div className="palette-bg" onClick={(e) => { if (e.target === e.currentTarget) setOpen(false); }}>
           <div ref={dialog} onKeyDown={onDialogKey} className="palette" role="dialog" aria-modal="true" aria-label="Command palette">
-            <div className="palette-search"><SearchIcon /><input ref={input} value={q} onChange={(e) => { setQ(e.target.value); setSel(0); }} onKeyDown={onInputKey} placeholder="Type a command or search..." autoComplete="off" /></div>
+            <div className="palette-search"><SearchIcon /><input ref={input} value={q} onChange={(e) => { setQ(e.target.value); setSel(0); }} onKeyDown={onInputKey} aria-label="Search commands" placeholder="Type a command or search..." autoComplete="off" /></div>
             <ul>
               {items.length ? (["Navigate", "Actions"] as CommandGroup[]).map((group) => {
                 const grouped = items.filter((item) => item.group === group);
